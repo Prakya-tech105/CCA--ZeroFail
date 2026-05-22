@@ -1,0 +1,11 @@
+com\zerofail\web\model\FailoverEvent.class
+com\zerofail\web\model\OperationalAlert.class
+com\zerofail\web\config\ZeroFailProperties.class
+com\zerofail\web\model\LogEvent.class
+com\zerofail\web\ZeroFailWebApplication.class
+com\zerofail\web\model\StatusResponse.class
+com\zerofail\web\model\SubmitRequest.class
+com\zerofail\web\model\SubmitResponse.class
+com\zerofail\web\service\ZeroFailStateService.class
+com\zerofail\web\model\OperationsSnapshot.class
+com\zerofail\web\controller\StatusController.class

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroFail Web</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <h1>ZeroFail Web: Multi-Region Cloud Architecture with Automated Failover</h1>
+        <p>Phase 6 dashboard: live routing metrics, automatic failover visibility, and recovery timeline.</p>
+    </header>
+
+    <main class="layout">
+        <section class="card form-card">
+            <h2>Submit Request</h2>
+            <form id="requestForm" class="request-form">
+                <label for="requestId">Request ID</label>
+                <input id="requestId" name="requestId" type="text" placeholder="REQ-1001" required>
+
+                <label for="userName">User Name</label>
+                <input id="userName" name="userName" type="text" placeholder="Ananya" required>
+
+                <label for="requestType">Request Type</label>
+                <input id="requestType" name="requestType" type="text" placeholder="Data-Processing" required>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <label for="loadSize">Load Size</label>
+                <input id="loadSize" name="loadSize" type="number" min="1" value="5" required>
+
+                <label for="preferredRegion">Preferred Region</label>
+                <input id="preferredRegion" name="preferredRegion" type="text" placeholder="Region-A">
+
+                <button type="submit">Route Request</button>
+            </form>
+            <p id="submitResult" class="hint">No request submitted yet.</p>
+        </section>
+
+        <section class="card status-card">
+            <h2>Live Routing Dashboard</h2>
+            <div class="stats-grid">
+                <div>
+                    <span>Project</span>
+                    <strong id="project">Loading...</strong>
+                </div>
+                <div>
+                    <span>Active Instance</span>
+                    <strong id="activeInstance">Loading...</strong>
+                </div>
+                <div>
+                    <span>Assigned Region</span>
+                    <strong id="assignedRegion">Loading...</strong>
+                </div>
+                <div>
+                    <span>Failover Status</span>
+                    <strong id="failover">Loading...</strong>
+                </div>
+                <div>
+                    <span>Instance 1 Health</span>
+                    <strong id="instance1Health">Loading...</strong>
+                </div>
+                <div>
+                    <span>Instance 2 Health</span>
+                    <strong id="instance2Health">Pending Phase 3</strong>
+                </div>
+                <div>
+                    <span>Instance 1 Load</span>
+                    <strong id="instance1Load">Loading...</strong>
+                </div>
+                <div>
+                    <span>Instance 2 Load</span>
+                    <strong id="instance2Load">Pending Phase 3</strong>
+                </div>
+                <div>
+                    <span>Total Request Count</span>
+                    <strong id="requestCount">Loading...</strong>
+                </div>
+                <div>
+                    <span>Last Request</span>
+                    <strong id="lastProcessedRequest">Loading...</strong>
+                </div>
+                <div>
+                    <span>Timestamp</span>
+                    <strong id="timestamp">Loading...</strong>
+                </div>
+                <div>
+                    <span>Service Status</span>
+                    <strong id="status">Loading...</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card full-width">
+            <h2>Recent Events</h2>
+            <ul id="logs" class="logs-list">
+                <li>Loading events...</li>
+            </ul>
+        </section>
+
+        <section class="card full-width failover-card">
+            <h2>Failover Timeline</h2>
+            <p id="failoverSummary" class="timeline-summary">Loading failover state...</p>
+            <div class="metrics-row">
+                <div class="metric-chip">
+                    <span>Transitions</span>
+                    <strong id="transitionCount">0</strong>
+                </div>
+                <div class="metric-chip">
+                    <span>Alerts</span>
+                    <strong id="alertCount">0</strong>
+                </div>
+                <div class="metric-chip">
+                    <span>Recoveries</span>
+                    <strong id="recoveryCount">0</strong>
+                </div>
+                <div class="metric-chip">
+                    <span>Mode</span>
+                    <strong id="currentMode">Monitoring</strong>
+                </div>
+            </div>
+            <ul id="failoverTimeline" class="timeline-list">
+                <li>Loading failover events...</li>
+            </ul>
+        </section>
+
+        <section class="card full-width alerts-card">
+            <h2>Operational Alerts</h2>
+            <p class="alerts-note">Critical alerts are derived from live failover transitions and refresh automatically.</p>
+            <ul id="alerts" class="alerts-list">
+                <li>Loading alerts...</li>
+            </ul>
+        </section>
+
+        <section class="card full-width architecture-card">
+            <h2>How This Phase Works</h2>
+            <p>
+                Phase 2 runs a single configurable Spring Boot instance with environment-driven cloud metadata.
+                Request submissions update in-memory demand and logs in real time. Multi-instance balancing and
+                automatic failover routing are introduced from Phase 3 onward.
+            </p>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

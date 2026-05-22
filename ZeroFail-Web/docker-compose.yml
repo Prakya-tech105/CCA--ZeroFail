@@ -1,0 +1,49 @@
+services:
+  app1:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: instance1
+      FAILOVER_LOG_PATH: /monitor/failover_log.txt
+      FAILOVER_LOG_LIMIT: "25"
+    volumes:
+      - ./monitor/failover_log.txt:/monitor/failover_log.txt:ro
+    restart: unless-stopped
+
+  app2:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: instance2
+      FAILOVER_LOG_PATH: /monitor/failover_log.txt
+      FAILOVER_LOG_LIMIT: "25"
+    volumes:
+      - ./monitor/failover_log.txt:/monitor/failover_log.txt:ro
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - app1
+      - app2
+    restart: unless-stopped
+
+  monitor:
+    build:
+      context: ./monitor
+      dockerfile: Dockerfile
+    environment:
+      CHECK_INTERVAL_SECONDS: "5"
+      LOG_FILE: /monitor/failover_log.txt
+    volumes:
+      - ./monitor/failover_log.txt:/monitor/failover_log.txt
+    depends_on:
+      - app1
+      - app2
+      - nginx
+    restart: unless-stopped
