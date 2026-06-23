@@ -203,6 +203,12 @@ body {
     font-weight: 700;
 }
 
+.timeline-age {
+    font-size: 0.78rem;
+    color: #6b829a;
+    text-align: right;
+}
+
 .timeline-message {
     color: #2d435f;
     font-size: 0.9rem;

@@ -56,6 +56,13 @@ Set-Location "C:\Prakya credentials\CCA- ZeroFail\ZeroFail-Web\app"
 mvn spring-boot:run
 ```
 
+## Phase 2 Alignment
+
+- **Single configurable instance:** The Spring Boot app reads instance metadata from environment variables and property files (see [app/src/main/resources/application.properties](app/src/main/resources/application.properties#L1)).
+- **In-memory demand and logs:** `POST /api/submit` updates in-memory counters and app logs in real time via the service implementation at [app/src/main/java/com/zerofail/web/service/ZeroFailStateService.java](app/src/main/java/com/zerofail/web/service/ZeroFailStateService.java#L1-L1).
+- **How to run a single Phase 2 instance:** use the default `mvn spring-boot:run` or the provided script `./app/scripts/start-instance1.ps1` to start one instance with environment-driven values.
+- **Verification:** Use `GET /api/status` and `GET /api/logs` to confirm real-time updates after submitting requests to `POST /api/submit`.
+
 Open:
 - http://localhost:8080/
 

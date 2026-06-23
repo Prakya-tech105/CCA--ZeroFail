@@ -33,6 +33,7 @@ public class ZeroFailStateService {
     private final AtomicInteger requestCount;
     private final AtomicInteger simulatedLoad;
     private final Deque<LogEvent> logs;
+    private final Deque<FailoverEvent> failoverEvents;
     private volatile String lastProcessedRequest;
 
     public ZeroFailStateService(ZeroFailProperties properties) {
@@ -40,6 +41,7 @@ public class ZeroFailStateService {
         this.requestCount = new AtomicInteger(Math.max(0, properties.getRequestCount()));
         this.simulatedLoad = new AtomicInteger(Math.max(0, properties.getSimulatedLoad()));
         this.logs = new LinkedList<>();
+        this.failoverEvents = new LinkedList<>();
         this.lastProcessedRequest = "No request processed yet";
         addLog("Service started for " + properties.getInstanceName() + " in " + properties.getRegionName());
     }
@@ -116,34 +118,51 @@ public class ZeroFailStateService {
     }
 
     public List<FailoverEvent> recentFailoverEvents() {
+        List<FailoverEvent> combined = new ArrayList<>();
+        // include in-memory recent events first
+        synchronized (failoverEvents) {
+            for (FailoverEvent e : failoverEvents) {
+                combined.add(e);
+            }
+        }
+
         Path logPath = resolveFailoverLogPath();
         if (logPath == null || !Files.exists(logPath)) {
-            return List.of(new FailoverEvent(now(), "INFO", "Monitor log not available yet"));
+            if (combined.isEmpty()) {
+                return List.of(new FailoverEvent(now(), "INFO", "Monitor log not available yet"));
+            }
+            return combined;
         }
 
         List<String> lines;
         try {
             lines = Files.readAllLines(logPath);
         } catch (IOException exception) {
-            return List.of(new FailoverEvent(now(), "ERROR", "Unable to read monitor log"));
+            if (combined.isEmpty()) {
+                return List.of(new FailoverEvent(now(), "ERROR", "Unable to read monitor log"));
+            }
+            return combined;
         }
 
         int limit = Math.max(1, properties.getFailoverLogLimit());
-        List<FailoverEvent> events = new ArrayList<>();
 
-        for (int i = lines.size() - 1; i >= 0 && events.size() < limit; i--) {
+        // iterate file lines from newest to oldest and append until we reach limit
+        for (int i = lines.size() - 1; i >= 0 && combined.size() < limit; i--) {
             String line = lines.get(i);
             if (line == null || line.isBlank() || !line.matches("\\d{4}-\\d{2}-\\d{2}T.*")) {
                 continue;
             }
-            events.add(parseFailoverEvent(line));
+            FailoverEvent parsed = parseFailoverEvent(line);
+            // avoid duplicating events already present in memory (match timestamp+message)
+            boolean dup = combined.stream().anyMatch(e -> e.getTimestamp().equals(parsed.getTimestamp()) && e.getMessage().equals(parsed.getMessage()));
+            if (!dup) combined.add(parsed);
         }
 
-        if (events.isEmpty()) {
+        if (combined.isEmpty()) {
             return List.of(new FailoverEvent(now(), "INFO", "No failover events recorded yet"));
         }
 
-        return events;
+        return combined.stream().limit(limit).collect(Collectors.toList());
     }
 
     public OperationsSnapshot operationsSnapshot() {
@@ -303,11 +322,27 @@ public class ZeroFailStateService {
         String normalizedTransition = transition.replace("->", " -> ").replaceAll("\s+->\s+", " -> ");
         String line = iso + " state-change: " + normalizedTransition + " | " + detail + System.lineSeparator();
 
+        // Build the in-memory event now so we always have it available for the dashboard
+        String state = "INFO";
+        int arrow = normalizedTransition.indexOf("->");
+        if (arrow >= 0) {
+            state = normalizedTransition.substring(arrow + 2).trim();
+        }
+        FailoverEvent ev = new FailoverEvent(iso, state, detail);
+
         try {
             Files.writeString(logPath, line, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             addLog("Recorded failover event: " + transition + " | " + detail);
         } catch (IOException e) {
             addLog("Failed writing failover log: " + e.getMessage());
+        }
+
+        // Always keep a recent in-memory copy so the dashboard updates immediately
+        synchronized (failoverEvents) {
+            failoverEvents.addFirst(ev);
+            while (failoverEvents.size() > Math.max(1, properties.getFailoverLogLimit())) {
+                failoverEvents.removeLast();
+            }
         }
     }
 

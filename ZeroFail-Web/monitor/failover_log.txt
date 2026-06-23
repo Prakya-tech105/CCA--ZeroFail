@@ -44,3 +44,37 @@ Phase 6 monitor log initialized.
 2026-05-22T04:48:07Z alert-dispatch: OUTAGE | both backends unavailable
 2026-05-22T04:48:18Z state-change: OUTAGE -> NORMAL | both backends healthy
 2026-05-22T04:48:18Z recovery-dispatch: NORMAL | both backends healthy
+2026-05-22T08:01:35Z state-change: NORMAL -> FAILOVER_ACTIVE | app1 unavailable, traffic should be served by app2
+2026-05-22T08:01:36Z alert-dispatch: FAILOVER_ACTIVE | app1 unavailable, traffic should be served by app2
+2026-05-26T03:31:55Z monitor-start: checking app1 and app2 every 5s
+2026-05-26T03:31:55Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-05-26T03:31:56Z alert-dispatch: OUTAGE | both backends unavailable
+2026-05-26T03:32:01Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-05-26T03:32:01Z recovery-dispatch: NORMAL | both backends healthy
+2026-06-02T17:30:00Z state-change: NORMAL -> FAILOVER_ACTIVE | manual test: force failover for UI
+2026-06-02T17:30:05Z alert-dispatch: FAILOVER_ACTIVE | manual test: force failover for UI
+2026-06-23T06:51:01Z monitor-start: checking app1 and app2 every 5s
+2026-06-23T06:51:02Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-06-23T06:51:02Z alert-dispatch: OUTAGE | both backends unavailable
+2026-06-23T06:51:08Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-06-23T06:51:09Z recovery-dispatch: NORMAL | both backends healthy
+2026-06-23T07:01:31Z monitor-start: checking app1 and app2 every 5s
+2026-06-23T07:01:31Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-06-23T07:01:31Z alert-dispatch: OUTAGE | both backends unavailable
+2026-06-23T07:01:36Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-06-23T07:01:36Z recovery-dispatch: NORMAL | both backends healthy
+2026-06-23T07:05:37Z monitor-start: checking app1 and app2 every 5s
+2026-06-23T07:05:37Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-06-23T07:05:37Z alert-dispatch: OUTAGE | both backends unavailable
+2026-06-23T07:05:42Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-06-23T07:05:42Z recovery-dispatch: NORMAL | both backends healthy
+2026-06-23T07:24:34Z monitor-start: checking app1 and app2 every 5s
+2026-06-23T07:24:34Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-06-23T07:24:34Z alert-dispatch: OUTAGE | both backends unavailable
+2026-06-23T07:24:39Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-06-23T07:24:39Z recovery-dispatch: NORMAL | both backends healthy
+2026-06-23T07:27:39Z monitor-start: checking app1 and app2 every 5s
+2026-06-23T07:27:39Z state-change: UNKNOWN -> OUTAGE | both backends unavailable
+2026-06-23T07:27:40Z alert-dispatch: OUTAGE | both backends unavailable
+2026-06-23T07:27:45Z state-change: OUTAGE -> NORMAL | both backends healthy
+2026-06-23T07:27:45Z recovery-dispatch: NORMAL | both backends healthy

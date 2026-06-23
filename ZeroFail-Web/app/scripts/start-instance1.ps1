@@ -9,5 +9,6 @@ $env:FAILOVER_STATUS = "Not Active"
 $env:REQUEST_COUNT = "0"
 $env:SIMULATED_LOAD = "15"
 $env:SERVER_PORT = "8081"
+$env:FAILOVER_THRESHOLD = "1000000"
 
 mvn spring-boot:run "-Dspring-boot.run.profiles=instance1"
